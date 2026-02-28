@@ -59,13 +59,14 @@ def sync(days: int):
 
     mm = get_client()
     start = (date.today() - timedelta(days=days)).isoformat()
+    end = date.today().isoformat()
 
     click.echo(f"Fetching accounts...")
     accounts = fetch_accounts(mm)
     click.echo(f"  {len(accounts)} accounts")
 
     click.echo(f"Fetching transactions (last {days} days)...")
-    transactions = fetch_transactions(mm, start_date=start)
+    transactions = fetch_transactions(mm, start_date=start, end_date=end)
     click.echo(f"  {len(transactions)} transactions")
 
     store.save(accounts, transactions, days)
